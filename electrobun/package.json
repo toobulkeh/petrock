@@ -1,0 +1,16 @@
+{
+	"name": "petrock",
+	"version": "1.0.0",
+	"description": "Pet Rock - A desktop companion",
+	"scripts": {
+		"start": "electrobun dev",
+		"dev": "electrobun dev --watch",
+		"build": "electrobun build"
+	},
+	"dependencies": {
+		"electrobun": "latest"
+	},
+	"devDependencies": {
+		"@types/bun": "latest"
+	}
+}

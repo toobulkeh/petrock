@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Rock</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Speech bubble (appears in upper portion) -->
+  <div id="bubble" class="hidden">
+    <div id="bubble-inner">
+      <span id="bubble-text"></span>
+    </div>
+    <div id="bubble-tail"></div>
+  </div>
+
+  <!-- Rock (sits in lower portion) -->
+  <div id="rock-wrap" class="electrobun-webkit-app-region-drag">
+    <svg id="rock-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="40" cy="74" rx="26" ry="5" fill="rgba(0,0,0,0.18)"/>
+      <path
+        d="M 10 60 C 4 50, 6 32, 15 25
+           C 22 18, 30 14, 40 12
+           C 50 12, 60 16, 65 25
+           C 74 32, 76 50, 70 60
+           C 66 68, 52 72, 40 70
+           C 28 72, 14 68, 10 60 Z"
+        fill="#938F8C"/>
+      <path d="M 22 30 C 26 22, 36 20, 38 26 C 34 30, 26 33, 22 30 Z"
+        fill="#B8B4B1" opacity="0.65"/>
+      <path d="M 48 18 C 54 17, 62 21, 62 25 C 58 18, 52 17, 48 18 Z"
+        fill="#6B6763"/>
+      <g id="face">
+        <text id="left-eye"  x="27" y="44" text-anchor="middle" font-size="10" font-weight="bold" fill="#3a3836">•</text>
+        <text id="right-eye" x="53" y="44" text-anchor="middle" font-size="10" font-weight="bold" fill="#3a3836">•</text>
+        <text id="mouth"     x="40" y="56" text-anchor="middle" font-size="10" font-weight="bold" fill="#3a3836">_</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Dialog overlay (rename / api key) -->
+  <div id="dialog-overlay" class="hidden">
+    <div id="dialog-box">
+      <p id="dialog-label"></p>
+      <input id="dialog-input" type="text" autocomplete="off" spellcheck="false"/>
+      <div id="dialog-buttons">
+        <button id="dialog-cancel">Cancel</button>
+        <button id="dialog-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js" type="module"></script>
+</body>
+</html>

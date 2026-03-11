@@ -1,0 +1,166 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 300px;
+  height: 250px;
+  background: transparent;
+  overflow: hidden;
+  /* Only interactive elements receive pointer events */
+  pointer-events: none;
+}
+
+/* ---- Rock ---- */
+
+#rock-wrap {
+  user-select: none;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#rock-svg {
+  width: 84px;
+  height: 84px;
+  transform-origin: center;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.22));
+  transition: filter 0.1s;
+}
+
+#rock-wrap:hover #rock-svg {
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)) brightness(1.06);
+}
+
+@keyframes wobble {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(6deg); }
+  25%  { transform: rotate(-6deg); }
+  40%  { transform: rotate(4deg); }
+  55%  { transform: rotate(-4deg); }
+  70%  { transform: rotate(2deg); }
+  85%  { transform: rotate(-1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.wobbling { animation: wobble 0.55s ease-in-out; }
+
+/* ---- Speech bubble ---- */
+
+#bubble {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  /* sits above the rock with a gap */
+  bottom: 108px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#bubble.hidden { display: none; }
+
+#bubble-inner {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1a1a1a;
+  text-align: center;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.16);
+  word-wrap: break-word;
+}
+
+#bubble-tail {
+  margin: 0 auto;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 10px solid rgba(255, 255, 255, 0.96);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.08));
+  margin-top: -1px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-6px); }
+}
+
+#bubble.visible { animation: fadeIn 0.18s ease-out forwards; }
+#bubble.fading  { animation: fadeOut 0.22s ease-in forwards; }
+
+/* ---- Dialog overlay ---- */
+
+#dialog-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+#dialog-overlay.hidden { display: none; }
+
+#dialog-box {
+  background: #f5f5f5;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  width: 260px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#dialog-label {
+  font: 13px/1.4 -apple-system, sans-serif;
+  color: #222;
+}
+
+#dialog-input {
+  width: 100%;
+  font: 13px -apple-system, sans-serif;
+  padding: 5px 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 6px;
+  outline: none;
+  background: white;
+  color: #111;
+}
+
+#dialog-input:focus {
+  border-color: #007AFF;
+  box-shadow: 0 0 0 2px rgba(0,122,255,0.2);
+}
+
+#dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#dialog-buttons button {
+  font: 12px -apple-system, sans-serif;
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+
+#dialog-cancel { background: #e8e8e8; color: #333; }
+#dialog-ok     { background: #007AFF; color: white; border-color: #0066dd; }
+#dialog-ok:hover { background: #0066dd; }

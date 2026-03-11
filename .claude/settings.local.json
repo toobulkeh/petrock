@@ -1,9 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(bash:*)",
-      "Bash(chmod:*)",
-      "Bash(open:*)"
+      "Bash(*)",
+      "WebFetch(*)",
+      "WebSearch(*)"
     ]
   }
 }
